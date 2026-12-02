@@ -1,5 +1,4 @@
-from pkgutil import extend_path
+from .first import calc_output, get_data, process_data
 
-__path__ = extend_path(__path__, __name__)
-__version__ = "1.0.0"
-magic_number = 42
+__version__ = "0.1.0"
+__all__ = ["calc_output", "get_data", "process_data"]
