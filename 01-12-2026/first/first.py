@@ -56,7 +56,8 @@ def process_data(data: Data | None, choice: Choice = "sorted") -> IntDict:
     for number in data:
         if number not in counter:
             counter[number] = 1
-        counter[number] += 1
+        else:
+            counter[number] += 1
     counter_sorted: IntDict = {
         k: v for k, v in sorted(counter.items(), key=lambda item: item[1])
     }
