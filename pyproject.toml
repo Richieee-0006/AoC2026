@@ -5,19 +5,16 @@ description = "Advent of Code 2026 solutions"
 readme = "README.md"
 authors = [{ name = "richieee", email = "richard@rutterle.eu" }]
 requires-python = ">=3.13"
-dependencies = [
-    "01-12-2026",
-    "02-12-2026",
-]
-
-[tool.uv.sources]
-01-12-2026 = { workspace = true }
-02-12-2026 = { workspace = true }
+dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/Richieee-0006/AoC2026"
 Repository = "https://github.com/Richieee-0006/AoC2026"
 Issues = "https://github.com/Richieee-0006/AoC2026/issues"
+
+[project.scripts]
+day1 = "_01_12_2026.cli:main"
+day2 = "_02_12_2026.cli:main"
 
 [dependency-groups]
 dev = [
@@ -25,11 +22,13 @@ dev = [
     "ruff>=0.5.0",
 ]
 
-[tool.uv]
-package = false
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
 
-[tool.uv.workspace]
-members = ["src/*"]
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["_*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
