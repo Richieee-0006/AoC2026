@@ -2,31 +2,10 @@ version = 1
 revision = 5
 requires-python = ">=3.13"
 
-[manifest]
-members = [
-    "01-12-2026",
-    "02-12-2026",
-    "aoc2026",
-]
-
-[[package]]
-name = "01-12-2026"
-version = "0.1.0"
-source = { editable = "src/01-12-2026" }
-
-[[package]]
-name = "02-12-2026"
-version = "0.1.0"
-source = { editable = "src/02-12-2026" }
-
 [[package]]
 name = "aoc2026"
 version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "01-12-2026" },
-    { name = "02-12-2026" },
-]
+source = { editable = "." }
 
 [package.dev-dependencies]
 dev = [
@@ -35,10 +14,6 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [
-    { name = "01-12-2026", editable = "src/01-12-2026" },
-    { name = "02-12-2026", editable = "src/02-12-2026" },
-]
 
 [package.metadata.requires-dev]
 dev = [
