@@ -1,0 +1,23 @@
+[project]
+name = "02-12-2026"
+version = "0.1.0"
+description = "second day on AoC"
+readme = "README.md"
+authors = [{ name = "richieee", email = "richard@rutterle.eu" }]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Richieee-0006/AoC2026"
+Repository = "https://github.com/Richieee-0006/AoC2026"
+
+[project.scripts]
+02-12-2026 = "_02_12_2026:main"
+day2 = "_02_12_2026.cli:main"
+
+[tool.uv.build-backend]
+module-name = "_02_12_2026"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
