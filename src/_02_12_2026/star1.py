@@ -48,15 +48,18 @@ def solve(
     waypoint = waypoints.here()
     distance = 0
     for letter in source:
+        print(letter, end=" -> ")
         while letter != waypoint:
             waypoint = waypoints.move()
             distance += 1
+            print(distance, end=" -> ")
+    print()
     return distance
 
 
 def main() -> None:
-    solve("roybgv")
+    print(solve("roygbv") == 6)
 
 
 if __name__ == "__main__":
-    print(main())
+    main()
