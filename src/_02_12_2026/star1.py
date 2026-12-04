@@ -1,3 +1,8 @@
+from pathlib import Path
+
+INPUT_PATH = Path(__file__).resolve().parents[2] / "inputs" / "02-12-2026.txt"
+
+
 class Node:
     def __init__(self, data) -> None:
         self.data = data
@@ -49,7 +54,7 @@ def solve(
     distance = 0
     for idx, letter in enumerate(source):
         if idx >= 0:  # noqa: SIM102
-            if letter == source[idx - 1]:
+            if letter == waypoint:
                 distance += 6
                 print(distance, end=" -> ")
                 continue
@@ -62,7 +67,9 @@ def solve(
 
 
 def main() -> None:
-    print(solve("roygbv") == 5)
+    with open(INPUT_PATH, "r", encoding="UTF-8") as f:
+        source = f.read()
+        print(solve(source))
 
 
 if __name__ == "__main__":
