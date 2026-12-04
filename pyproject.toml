@@ -13,8 +13,10 @@ Repository = "https://github.com/Richieee-0006/AoC2026"
 Issues = "https://github.com/Richieee-0006/AoC2026/issues"
 
 [project.scripts]
+new-day = "_tools.new_day:main"
 day1 = "_01_12_2026.cli:main"
 day2 = "_02_12_2026.cli:main"
+day3 = "_03_12_2026.cli:main"
 
 [dependency-groups]
 dev = [
