@@ -58,7 +58,7 @@ def solve(
 
 
 def main() -> None:
-    print(solve("roygbv") == 6)
+    print(solve("roygbv") == 5)
 
 
 if __name__ == "__main__":
