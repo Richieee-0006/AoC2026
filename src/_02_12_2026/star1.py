@@ -1,6 +1,62 @@
+class Node:
+    def __init__(self, data) -> None:
+        self.data = data
+        self.next = None
+
+
+class CircularLinkedList:
+    def __init__(self) -> None:
+        self.head = None
+
+    def append(self, data) -> None:
+        new_node = Node(data)
+        if not self.head:
+            # Pointing back to itself
+            new_node.next = new_node
+            self.head = new_node
+        else:
+            current = self.head
+            while current.next != self.head:
+                current = current.next
+            current.next = new_node
+
+            # Pointing back to the head
+            new_node.next = self.head
+
+    def move(self) -> Node:
+        current = self.head
+        self.head = self.head.next
+        return current.next.data
+
+    def here(self) -> Node:
+        return self.head.data
+
+
+def solve(
+    source: str | None = None, *, waypoints: CircularLinkedList | None = None
+) -> int:
+    if not isinstance(waypoints, CircularLinkedList):
+        waypoints = CircularLinkedList()
+        waypoints.append("r")
+        waypoints.append("o")
+        waypoints.append("y")
+        waypoints.append("g")
+        waypoints.append("b")
+        waypoints.append("v")
+
+    assert isinstance(source, str), "Need string"
+    waypoint = waypoints.here()
+    distance = 0
+    for letter in source:
+        while letter != waypoint:
+            waypoint = waypoints.move()
+            distance += 1
+    return distance
+
+
 def main() -> None:
-    print("Hello from 02-12-2026 star1!")
+    solve("roybgv")
 
 
 if __name__ == "__main__":
-    main()
+    print(main())
