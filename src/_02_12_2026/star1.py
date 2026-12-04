@@ -48,14 +48,15 @@ def solve(
     waypoint = waypoints.here()
     distance = 0
     for idx, letter in enumerate(source):
-        if idx >= 0:
+        if idx >= 0:  # noqa: SIM102
             if letter == source[idx - 1]:
                 distance += 6
-        else:
-            while letter != waypoint:
-                waypoint = waypoints.move()
-                distance += 1
                 print(distance, end=" -> ")
+                continue
+        while letter != waypoint:
+            waypoint = waypoints.move()
+            distance += 1
+            print(distance, end=" -> ")
     print()
     return distance
 
