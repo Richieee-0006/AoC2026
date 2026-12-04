@@ -47,12 +47,15 @@ def solve(
     assert isinstance(source, str), "Need string"
     waypoint = waypoints.here()
     distance = 0
-    for letter in source:
-        print(letter, end=" -> ")
-        while letter != waypoint:
-            waypoint = waypoints.move()
-            distance += 1
-            print(distance, end=" -> ")
+    for idx, letter in enumerate(source):
+        if idx >= 0:
+            if letter == source[idx-1]
+             distance += 6
+        else:
+            while letter != waypoint:
+                waypoint = waypoints.move()
+                distance += 1
+                print(distance, end=" -> ")
     print()
     return distance
 
