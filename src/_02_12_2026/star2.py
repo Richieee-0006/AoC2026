@@ -26,7 +26,9 @@ def solve(source: str | None = None, *, string_out: bool = False) -> str | int:
 
 
 def main() -> None:
-    print(solve("INPUT_PATH", string_out=True))
+    with open(INPUT_PATH, "r", encoding="UTF-8") as f:
+        source = f.read().strip()
+        print(solve(source, string_out=True))
 
 
 if __name__ == "__main__":
