@@ -21,8 +21,8 @@ def solve(source: str | None = None, *, string_out: bool = False) -> str | int:
     rearanged = "".join(
         sorted(source, key=lambda char: Colors[char.upper()].value, reverse=True)
     )
-
-    return rearanged if bool else star1(rearanged)
+    print(source, "->", rearanged, "->", star1(rearanged))
+    return rearanged if string_out else star1(rearanged)
 
 
 def main() -> None:
