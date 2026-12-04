@@ -18,7 +18,9 @@ class Colors(Enum):
 def solve(source: str | None = None, *, string_out: bool = False) -> str | int:
     assert isinstance(source, str), "Need string"
 
-    rearanged = "".join(sorted(source, key=lambda char: Colors[char.upper].value))
+    rearanged = "".join(
+        sorted(source, key=lambda char: Colors[char.upper()].value, reverse=True)
+    )
 
     return rearanged if bool else star1(rearanged)
 
