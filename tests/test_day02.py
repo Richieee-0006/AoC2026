@@ -1,11 +1,18 @@
-from _02_12_2026 import star1, star2
+import pytest
 
-SAMPLE = {"obbvb": 16, "roygbv": 11, "vbgyor": 30, "vvvvvv": 35}
+from _02_12_2026 import star1
+
+SAMPLES = [
+    ("obbvb", 16),
+    ("roygbv", 11),
+    ("vbgyor", 30),
+    ("vvvvvv", 35),
+]
 
 
-def test_star1_sample() -> None:
-    for key, value in SAMPLE.items():
-        assert star1.solve(key) == value
+@pytest.mark.parametrize(("program", "expected"), SAMPLES)
+def test_star1_sample(program: str, expected: int) -> None:
+    assert star1.solve(program) == expected
 
 
 # def test_star2_sample() -> None:
