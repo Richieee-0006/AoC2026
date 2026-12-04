@@ -68,7 +68,7 @@ def solve(
 
 def main() -> None:
     with open(INPUT_PATH, "r", encoding="UTF-8") as f:
-        source = f.read()
+        source = f.read().strip()
         print(solve(source))
 
 
