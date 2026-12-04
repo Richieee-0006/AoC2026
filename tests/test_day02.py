@@ -22,7 +22,7 @@ def test_star1_sample(program: str, expected: int) -> None:
     assert star1.solve(program) == expected
 
 
-@pytest.mark.parametrize(("porgram", "rearranged", "expected"), SAMPLES_2)
+@pytest.mark.parametrize(("program", "rearranged", "expected"), SAMPLES_2)
 def test_star2_sample(program: str, rearranged: str | None, expected: int) -> None:
     if rearranged is None:
         assert star2.solve(program) == expected
