@@ -35,6 +35,12 @@ testpaths = ["tests"]
 
 [tool.ruff]
 target-version = "py313"
+src = ["src"]
 
 [tool.ruff.lint]
 ignore = ["UP040"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["src"]
