@@ -49,8 +49,8 @@ def solve(
     distance = 0
     for idx, letter in enumerate(source):
         if idx >= 0:
-            if letter == source[idx-1]
-             distance += 6
+            if letter == source[idx - 1]:
+                distance += 6
         else:
             while letter != waypoint:
                 waypoint = waypoints.move()
