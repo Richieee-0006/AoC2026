@@ -1,5 +1,3 @@
-import pytest
-
 from _02_12_2026 import star1, star2
 
 SAMPLE = "obbvb"
