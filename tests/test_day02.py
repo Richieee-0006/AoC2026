@@ -13,7 +13,7 @@ SAMPLES_2 = [
     ("rybryb", "rrbbyy", 32),
     ("vrvbvg", "rvvvb", 33),
     ("groovyyoyo", None, 55),
-    ("roygbvroygbvroygbv", None, 103)
+    ("roygbvroygbvroygbv", None, 103),
 ]
 
 
@@ -21,9 +21,13 @@ SAMPLES_2 = [
 def test_star1_sample(program: str, expected: int) -> None:
     assert star1.solve(program) == expected
 
+
 @pytest.mark.parametrize(("porgram", "rearranged", "expected"), SAMPLES_2)
-def test_star2_sample(program:str, rearranged:str|None, expected:int) -> None:
+def test_star2_sample(program: str, rearranged: str | None, expected: int) -> None:
     if rearranged is None:
         assert star2.solve(program) == expected
     else:
-        assert star2.solve(program, string_out= True) == rearranged && star2.solve(program) == expected
+        assert (
+            star2.solve(program, string_out=True) == rearranged
+            and star2.solve(program) == expected
+        )
