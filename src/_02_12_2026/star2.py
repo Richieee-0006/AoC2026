@@ -15,7 +15,7 @@ class Colors(Enum):
     V = 5
 
 
-def solve(source: str | None = None, *, string: bool = 0) -> str | int:
+def solve(source: str | None = None, *, string_out: bool = False) -> str | int:
     assert isinstance(source, str), "Need string"
 
     rearanged = "".join(sorted(source, key=lambda char: Colors[char.upper].value))
@@ -24,7 +24,7 @@ def solve(source: str | None = None, *, string: bool = 0) -> str | int:
 
 
 def main() -> None:
-    print(solve("rrbbyy", string=1))
+    print(solve("INPUT_PATH", string_out=True))
 
 
 if __name__ == "__main__":
