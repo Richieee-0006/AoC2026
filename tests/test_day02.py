@@ -11,7 +11,7 @@ SAMPLES = [
 
 SAMPLES_2 = [
     ("rybryb", "rrbbyy", 32),
-    ("vrvbvg", "rvvvb", 33),
+    ("vrvbvg", "rvvvbg", 33),
     ("groovyyoyo", None, 55),
     ("roygbvroygbvroygbv", None, 103),
 ]
